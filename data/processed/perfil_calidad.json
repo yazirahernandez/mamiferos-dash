@@ -1,0 +1,68 @@
+{
+  "filas_fuente": 1000085,
+  "filas_mexico": 619441,
+  "filas_fosiles": 6431,
+  "filas_sin_especie": 25104,
+  "filas_sin_estado": 39286,
+  "estados_no_reconocidos": [
+    ""
+  ],
+  "filas_sin_anio": 46958,
+  "filas_final": 587906,
+  "especies": 684,
+  "generos": 232,
+  "familias": 54,
+  "ordenes": 13,
+  "especies_endemicas": 190,
+  "especies_por_riesgo": {
+    "Sin categoría": 488,
+    "Sujeta a protección especial": 85,
+    "Amenazada": 68,
+    "En peligro de extinción": 39,
+    "Probablemente extinta": 4
+  },
+  "rango_anios": [
+    1800,
+    2025
+  ],
+  "registros_por_tipo": {
+    "Colección científica": 346865,
+    "Observación directa": 195491,
+    "Cita en literatura": 36556,
+    "Fototrampeo y sensores": 6742,
+    "Sin dato": 2252
+  },
+  "especies_por_orden": {
+    "Rodentia": 280,
+    "Chiroptera": 185,
+    "Carnivora": 51,
+    "Soricomorpha": 50,
+    "Cetacea": 40,
+    "Artiodactyla": 29,
+    "Lagomorpha": 17,
+    "Didelphimorphia": 14,
+    "Primates": 5,
+    "Pilosa": 5,
+    "Perissodactyla": 4,
+    "Cingulata": 3,
+    "Sirenia": 1
+  },
+  "tabla_fuente": "mamiferos",
+  "mapeo_columnas": {
+    "clase": "clasevalida",
+    "orden": "ordenvalido",
+    "familia": "familiavalida",
+    "genero": "generovalido",
+    "especie": "especievalida",
+    "estado": "estadomapa",
+    "pais": "paismapa",
+    "anio": "aniocolecta",
+    "nom059": "nom059",
+    "endemismo": "endemismo",
+    "institucion": "institucion",
+    "procedencia": "procedenciaejemplar",
+    "fosil": "ejemplarfosil",
+    "nombrecomun": "nombrecomun",
+    "iucn": "iucn"
+  }
+}
