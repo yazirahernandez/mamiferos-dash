@@ -1,15 +1,6 @@
 """
 Interactividad del panel.
-
-Flujo (filtrado cruzado con estado único):
-
-  clic / arrastre / botón / menú ──► actualizar_filtros() ──► dcc.Store "filtros"
-                                                                   │
-  mosaicos, mapa, waffle, cielo, tiempo, cifras, textos, carteles, carta
-                                  ◄── renderizar() ◄───────────────┘
-
-Cada vista se filtra por TODAS las dimensiones excepto la suya (contexto).
-La especie seleccionada no filtra: abre su carta y se resalta en cada vista.
+ 
 """
 from __future__ import annotations
 
