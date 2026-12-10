@@ -1,81 +1,73 @@
-# 2. Escenario, público objetivo, objetivo de comunicación y plan de desarrollo
+ # 2. Escenario, público objetivo, objetivo de comunicación y plan de desarrollo
 
 ## 2.1 Escenario hipotético
 
-Con motivo del **Día Nacional de la Biodiversidad**, la CONABIO y un museo universitario de
-historia natural lanzan la campaña digital **"SE BUSCA: los mamíferos que no ves"**. La campaña busca
-acercar a jóvenes a las colecciones científicas y a la ciencia ciudadana. El panel se comparte
-en redes sociales y se proyecta en una pantalla táctil a la entrada de la exposición.
+Para darle sentido a la campaña, imaginé que por el **Día Nacional de la Biodiversidad**, la CONABIO y un museo universitario de historia natural lanzan **"SE BUSCA: los mamíferos que no ves"**. La idea es acercar a estudiantes a las colecciones científicas y a la ciencia ciudadana sin que se sienta como clase aburrida. En este escenario, el panel se comparte en redes y también se pensó para verse en el celular o en una pantalla táctil a la entrada de la exposición.
 
 ## 2.2 Público objetivo
 
-**Persona principal — "Daniela", 21 años, estudiante universitaria (no de biología).**
+**Persona principal — "Daniela", 21 años, estudiante universitaria (fuera del área biológica).**
 
-- Curiosa, usa el teléfono para todo, sigue cuentas de naturaleza en redes sociales.
-- Conoce al jaguar y al ajolote, pero no sabe que la mayoría de los mamíferos de México son
-  roedores y murciélagos.
-- Tiene 3–5 minutos de atención; no lee tablas, sí explora si algo la sorprende.
-- No conoce términos como "NOM-059", "endémico" o "ejemplar de colección".
+- Tiene curiosidad, hace casi todo desde el teléfono y ve contenido de naturaleza en redes.
+- Le suenan el jaguar o el ajolote, pero no ubica que la mayoría de los mamíferos en México son roedores y murciélagos.
+- Si algo no la atrapa rápido, se sale; tiene unos 3–5 minutos de atención y prefiere tocar y curiosear antes que leer tablas largas.
+- No tiene por qué saber qué es la "NOM-059", qué significa "endémico" o cómo funciona un "ejemplar de colección".
 
-**Público secundario:** docentes de bachillerato y visitantes del museo (público general adulto).
+**Público secundario:** profes de bachillerato y gente que visita el museo en general.
 
-**Implicaciones de diseño**
+**Cómo bajé eso al diseño**
 
-| Rasgo del público | Decisión |
-|-------------------|----------|
-| Poco tiempo, mucho teléfono | Una sola página con desplazamiento vertical, capítulos cortos, CSS responsivo |
-| No especialista | Cada capítulo es una **pregunta en lenguaje cotidiano**; un "dato clave" en una frase; glosario implícito (p. ej. "endémica = solo existe en México") |
-| Joven, visual, redes sociales | Estética editorial oscura (tipo revista de naturaleza), tipografía con personalidad (*Fraunces*), recursos de juego: linterna, apuesta inicial, cartas coleccionables con rareza, carteles de "SE BUSCA" |
-| Aprende explorando | Todo es tocable y la exploración se refleja en "Tu expedición" (chips) |
-| Le importa lo cercano | «¿De dónde eres?» convierte el panel en la historia de su estado (fantasmas locales) |
-| Se motiva con un reto | Misterio central: 75 especies sin registro desde antes de 1990, y la recompensa de ser quien las vuelva a encontrar |
+| Qué pasa con este público | Qué decidí hacer en el panel |
+|----------------------------|-----------------------------|
+| Poco tiempo, mucho celular | Una sola vista continua con *scroll*, secciones cortas y CSS responsivo |
+| No es especialista | Títulos en pregunta o frase directa, un "dato clave" corto por bloque y explicación natural en contexto (por ejemplo, aclarar que endémica significa que solo existe en México) |
+| Le entra más lo visual y lúdico | Fondo oscuro tipo revista/museo, *Fraunces* para dar carácter y mecánicas de juego: linterna, apuesta inicial, cartas coleccionables con rareza y carteles de "SE BUSCA" |
+| Aprende picándole y probando | Elementos interactivos y chips en "Tu expedición" para ver qué vas filtrando |
+| Le llama más lo que le queda cerca | «¿De dónde eres?» enfoca la historia en su estado y muestra qué especies llevan tiempo sin registrarse ahí |
+| Se engancha con un reto | El gancho de las 75 especies sin registro desde antes de 1990 y la idea de poder aportar un registro real |
 
 ## 2.3 Objetivo de comunicación
 
-> **Que, después de 3 minutos, la persona sepa que México es un país megadiverso en mamíferos,
-> que esa diversidad es sobre todo "invisible" (pequeña y nocturna), que una parte importante
-> solo existe aquí y está en riesgo, y que lo que sabemos depende de que alguien salga a
-> registrarlo, y que se lleve una forma concreta de participar.**
+> **Que en unos 3 minutos de exploración, la persona capte que México tiene una diversidad enorme de mamíferos, que gran parte pasa desapercibida (chicos y nocturnos), que hay especies únicas de aquí en riesgo, que lo que sabemos depende de que se sigan registrando y que se quede con al menos una forma concreta de participar.**
 
-Objetivos específicos (medibles en una prueba con usuarios):
+Cosas puntuales que me gustaría ver si alguien lo prueba:
 
-1. **Saber**: identificar a roedores y murciélagos como los grupos más diversos.
-2. **Ubicar**: nombrar al menos un estado del sur con alta diversidad.
-3. **Sentir**: reconocer que hay especies endémicas en riesgo ("si desaparecen de aquí,
-   desaparecen del planeta").
-4. **Hacer**: hacer clic en al menos un enlace del cierre (Naturalista / EncicloVida).
+1. **Saber**: que ubique que roedores y murciélagos concentran buena parte de las especies.
+2. **Ubicar**: que pueda mencionar al menos un estado del sur con mucha diversidad.
+3. **Sentir**: que dimensione lo delicado de las especies endémicas en riesgo ("si se pierden aquí, se pierden en todo el mundo").
+4. **Hacer**: que dé clic en alguno de los enlaces del final (Naturalista o EncicloVida).
 
-## 2.4 Estructura narrativa (storytelling)
+## 2.4 Cómo armé la historia (*storytelling*)
 
-Arco **contexto → conflicto → resolución** construido como un **misterio**, con el patrón
-*martini glass*: primero una historia guiada (orden fijo de capítulos y textos) y después
-exploración libre (filtros cruzados que reescriben los textos).
+Seguí una estructura clásica de **contexto → conflicto → resolución** planteada como misterio, con una lógica tipo *martini glass*: primero te va llevando por un orden pensado para contar la historia, y después puedes mover los filtros libremente y ver cómo se reacomodan los datos y textos.
 
-| Momento | Sección | Visual / mecánica | Rol narrativo |
-|---------|---------|-------------------|---------------|
-| Gancho | Encabezado | Linterna que revela siluetas ocultas · juego "¿cuántas especies crees?" · «¿De dónde eres?» | Curiosidad, compromiso (la persona apuesta) y personalización |
-| Contexto 1 | 01 La pandilla invisible | Mosaicos de grupos con emoji, nº de especies y barra | Revelación: roedores y murciélagos son el 68 % |
-| Contexto 2 | 02 Tu territorio | Cartograma hexagonal con 5 métricas | Identificación con el territorio propio |
-| Conflicto | 03 La cuenta regresiva | *Waffle*: 1 cuadro = 1 especie, por categoría NOM-059; relleno = endémica | Magnitud del riesgo, imposible de ignorar al ver cada especie |
-| Giro | 04 El cielo de las especies | Constelación: último registro × nº de registros; aparece la **zona fantasma** | El misterio: 75 especies llevan décadas sin verse |
-| Pista | 05 ¿Quién los está buscando? | Barras por año y tipo de registro | Los museos dejaron de colectar; hoy el 91 % de los registros son de personas y cámaras |
-| Resolución y llamado | 06 SE BUSCA | Carteles de los fantasmas de la selección + botón a Naturalista | "Tu foto puede ser la primera en décadas" |
-| Detalle | Carta coleccionable | Rareza, atributos tipo juego, dónde y cuándo se registró | Del número a un "personaje" con nombre |
+| Parte del recorrido | Sección | Qué se ve / qué haces | Qué aporta a la historia |
+|---------------------|---------|-----------------------|--------------------------|
+| Gancho | Encabezado | Linterna sobre siluetas · minijuego de adivinar · «¿De dónde eres?» | Despierta curiosidad, te hace "apostar" y personaliza el punto de partida |
+| Contexto 1 | 01 La pandilla invisible | Tarjetas/mosaicos por grupo con emoji, conteo y barra | Rompe el mito: roedores y murciélagos son cerca del 68 % |
+| Contexto 2 | 02 Tu territorio | Cartograma hexagonal con 5 métricas | Conecta los datos con el estado que elijas |
+| Conflicto | 03 La cuenta regresiva | *Waffle* (1 cuadro = 1 especie) por NOM-059 y marca de endémica | Hace visible cuántas especies están en riesgo o son únicas del país |
+| Giro | 04 El cielo de las especies | Constelación (último registro vs. número de registros) con la **zona fantasma** | Destapa el problema: 75 especies sin registros recientes desde antes de 1990 |
+| Pista | 05 ¿Quién los está buscando? | Barras por año y tipo de registro | Muestra el cambio en el tiempo: hoy gran parte de los registros (~91 %) vienen de ciencia ciudadana y cámaras, no solo de colectas clásicas |
+| Cierre / llamado | 06 SE BUSCA | Carteles de especies sin registros recientes + enlace a Naturalista | Invita a participar: un registro nuevo puede ser clave después de décadas |
+| Detalle | Carta coleccionable | Rareza, datos tipo carta, ubicación y fechas de registro | Pasa de números generales a ver una especie en particular |
 
-Buenas prácticas aplicadas: un mensaje por capítulo; títulos en forma de pregunta o frase
-llamativa y un texto "dato clave" con la conclusión, **recalculado con la selección** (la
-historia no se rompe al filtrar); contexto antes del detalle; tensión creciente; cierre con una
-acción concreta y alcanzable.
+Algunos criterios que intenté respetar al armarlo:
+- Que cada sección tenga una idea central clara, sin saturar.
+- Títulos que inviten a leer y un "dato clave" que se actualice según los filtros activos para que la historia siga teniendo sentido al filtrar.
+- Ir de lo general a lo específico, subir un poco la tensión en la parte de los registros antiguos y cerrar con algo accionable.
 
 ## 2.5 Plan de desarrollo
 
-| Fase | Actividades | Entregable |
-|------|-------------|-----------|
-| 1. Descubrimiento | Leer enunciado, descargar y perfilar el SQLite, identificar columnas útiles y problemas de calidad | Perfil de datos |
-| 2. Definición | Escenario, público, objetivo de comunicación, guion narrativo, boceto de 5 capítulos | Este documento |
-| 3. Datos | ETL reproducible SQLite → parquet; normalización de estados, años, NOM-059, endemismo | `etl/build_dataset.py`, `perfil_calidad.json` |
-| 4. Diseño visual | Paleta (validada para daltonismo), tipografías, plantilla Plotly | `src/theme.py`, `assets/style.css` |
-| 5. Construcción | Capa de datos, figuras, layout, callbacks de filtrado cruzado | `src/` |
-| 6. Pruebas | Pruebas funcionales con navegador automatizado (clic en mapa, ranking, arrastre en línea de tiempo, chips, reinicio); revisión visual; verificación de cifras contra el perfil | Capturas de pantalla |
-| 7. Despliegue | Repositorio en GitHub + Render (o HF Spaces) | URL pública |
-| 8. Cierre | Memoria retrospectiva y guion de presentación | `04_memoria_proyecto.md`, `05_guion_presentacion.md` |
+Así dividí el trabajo para ir avanzando por partes sin perderme:
+
+| Etapa | Qué hice | Qué salió de ahí |
+|-------|----------|-----------------|
+| 1. Exploración inicial | Revisar qué pedía el examen, abrir el SQLite, ver qué columnas tenía y qué fallos o huecos traía | Primer diagnóstico / perfil de datos |
+| 2. Enfoque y guion | Definir el escenario, el público, el objetivo de comunicación y el orden de capítulos | Este documento |
+| 3. Preparación de datos | Pasar de SQLite a parquet limpio; estandarizar estados, años, NOM-059 y endemismo | `etl/build_dataset.py`, `perfil_calidad.json` |
+| 4. Estilo visual | Ajustar paleta (cuidando daltonismo), tipografías y base de gráficas en Plotly | `src/theme.py`, `assets/style.css` |
+| 5. Código de la app | Armar carga de datos, gráficas, diseño de pantalla y *callbacks* con filtros cruzados | Carpeta `src/` |
+| 6. Pruebas y revisión | Probar clics, filtros, arrastres, reinicio y vista móvil/escritorio; checar que los números cuadren con los datos base | Capturas y ajustes finales |
+| 7. Publicación | Subir a GitHub y configurar despliegue en Render o Hugging Face Spaces | Enlace público funcionando |
+| 8. Cierre | Escribir la memoria de lo que funcionó/costó trabajo y el guion para presentarlo | `04_memoria_proyecto.md`, `05_guion_presentacion.md` |
