@@ -1,18 +1,26 @@
-# SE BUSCA · Los mamíferos que no ves 🦇🔦
+# SE BUSCA · Los mamíferos que no ves 
 
-Panel interactivo en **Dash** para explorar los registros de mamíferos de México del
-**SNIB · CONABIO** (corte 2026-03-01). Examen extemporáneo UA2.
+Dashboard interactivo hecho con **Dash** para explorar los registros de mamíferos en México usando los datos abiertos del **SNIB · CONABIO** (corte del 2026-03-01).
 
-- **Público:** jóvenes universitarios no especialistas (campaña hipotética CONABIO + museo).
-- **El misterio:** de 684 especies registradas en México, **75 no se han vuelto a registrar desde
-  antes de 1990**. El panel lleva a descubrirlas y termina invitando a salir a buscarlas.
-- **Historia en 6 capítulos:** La pandilla invisible · Tu territorio · La cuenta regresiva ·
-  El cielo de las especies · ¿Quién los está buscando? · SE BUSCA.
-- **Mecánicas:** linterna que revela siluetas, juego de adivinar, «¿De dónde eres?» (personaliza
-  todo), cartograma hexagonal, *waffle* de 1 cuadro = 1 especie, constelación de especies con
-  selección por caja, carteles SE BUSCA y **carta coleccionable** con rareza por especie.
-- **Interactividad a nivel datos:** 7 dimensiones de filtro combinables (grupo, estado, riesgo,
-  zona del cielo, periodo, tipo de registro, especie); cada gesto recalcula todo el panel.
+Este proyecto lo desarrollé para el **examen extemporáneo de la UA2**. La idea era plantear una campaña hipotética entre CONABIO y un museo digital dirigida a estudiantes universitarios que no son biólogos ni especialistas ni nada relacionado , usando datos reales para contar una historia sencilla y fácil de explorar para el lector.
+
+## De qué trata
+
+En México hay **684 especies** de mamíferos registradas en la base, pero **75 de ellas no tienen ningún registro nuevo desde antes de 1990**. El dashboard está armado para ir descubriendo qué pasó con esas especies poco a poco y cerrar invitando a salir a buscarlas para que tambien exista aprticipacion ciudadana.
+
+El recorrido está dividido en 6 secciones:
+1. **La pandilla invisible**
+2. **Tu territorio**
+3. **La cuenta regresiva**
+4. **El cielo de las especies**
+5. **¿Quién los está buscando?**
+6. **SE BUSCA**
+
+## Qué incluye el panel
+
+- **Dinámicas visuales:** una linterna que va revelando siluetas, un minijuego para adivinar especies y un selector de *«¿De dónde eres?»* que adapta la vista según tu estado.
+- **Gráficas:** un cartograma hexagonal, un gráfico *waffle* (donde 1 cuadro equivale a 1 especie), una vista tipo constelación con selección por caja, carteles de "SE BUSCA" y una carta coleccionable por especie según qué tan rara es.
+- **Filtros:** tiene 7 filtros que se combinan entre sí (grupo, estado, categoría de riesgo, zona del cielo, periodo, tipo de registro y especie) y actualizan todo el tablero al momento.
 
 ![Vista del panel](docs/img/panel_completo.png)
 
