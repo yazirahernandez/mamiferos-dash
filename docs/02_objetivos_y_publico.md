@@ -2,7 +2,7 @@
 
 ## 2.1 Escenario hipotético
 
-Para darle sentido a la campaña, imaginé que por el **Día Nacional de la Biodiversidad**, la CONABIO y un museo universitario de historia natural lanzan **"SE BUSCA: los mamíferos que no ves"**. La idea es acercar a estudiantes a las colecciones científicas y a la ciencia ciudadana sin que se sienta como clase aburrida. En este escenario, el panel se comparte en redes y también se pensó para verse en el celular o en una pantalla táctil a la entrada de la exposición.
+Para darle sentido a la campaña, imaginé que la CONABIO y un museo universitario de historia natural lanzan **"SE BUSCA: los mamíferos que no ves"**. La idea es acercar a estudiantes a las colecciones científicas y a la ciencia ciudadana sin que se sienta como clase aburrida. En este escenario, el panel se comparte en redes y también se pensó para verse en el celular o en una pantalla táctil a la entrada de la exposición.
 
 ## 2.2 Público objetivo
 
