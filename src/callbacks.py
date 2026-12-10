@@ -338,7 +338,8 @@ def _carta(df, especie):
         html.P(html.I(especie), className="carta-latin"),
         html.P(f"{theme.ORDEN_ES.get(d['orden'], d['orden'])} · {d['familia']}", className="carta-taxo"),
         html.Div(className="carta-badges", children=[
-            html.Span(theme.RISK_SHORT.get(d["riesgo"], d["riesgo"]), className="badge",
+            html.Span(theme.RISK_SHORT.get(d["riesgo"], d["riesgo"])
+                      + (" · solo algunas poblaciones" if d["riesgo_parcial"] else ""), className="badge",
                       style={"borderColor": theme.RISK_COLORS.get(d["riesgo"]),
                              "color": theme.RISK_COLORS.get(d["riesgo"])}),
             html.Span("★ Endémica" if d["endemica"] else "También vive fuera",

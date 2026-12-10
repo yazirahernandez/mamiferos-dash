@@ -147,9 +147,11 @@ def waffle_riesgo(st: pd.DataFrame, filtros: dict, columnas: int = 36) -> go.Fig
             marker=dict(symbol=simbolo, size=13, color=cols,
                         line=dict(width=2, color=cols)),
             customdata=np.stack([s["especie"], nombres, s["riesgo"].map(theme.RISK_SHORT),
-                                 np.where(s["endemica"], "Endémica de México", "También vive fuera")], axis=1),
+                                 np.where(s["endemica"], "Endémica de México", "También vive fuera"),
+                                 np.where(s["riesgo_parcial"], "<br>Solo algunas poblaciones tienen esta categoría", "")],
+                                axis=1),
             hovertemplate="<b>%{customdata[1]}</b><br><i>%{customdata[0]}</i>"
-                          "<br>%{customdata[2]} · %{customdata[3]}"
+                          "<br>%{customdata[2]} · %{customdata[3]}%{customdata[4]}"
                           "<br><i>Clic para ver su carta</i><extra></extra>",
             showlegend=False,
         ))

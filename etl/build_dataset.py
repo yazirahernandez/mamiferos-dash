@@ -80,6 +80,11 @@ def mapa_estados() -> dict[str, str]:
     return m
 
 
+# Orden de gravedad de la NOM-059 (0 = sin categoría … 4 = probablemente extinta)
+SEVERIDAD = {"Sin categoría": 0, "Sujeta a protección especial": 1, "Amenazada": 2,
+             "En peligro de extinción": 3, "Probablemente extinta": 4}
+
+
 def normaliza_riesgo(v) -> str:
     s = sin_acentos(v) if v is not None and str(v).strip() else ""
     if not s or s in {"NA", "N/A", "NO", "NINGUNA", "SIN CATEGORIA", "NONE", "NAN"}:
@@ -123,7 +128,9 @@ def normaliza_iucn(v) -> str:
 
 
 def normaliza_endemismo(v) -> bool:
-    """True solo si es endémica de México (no cuasi- ni semi-endémica)."""
+    """True si el registro dice "Endémica". En el corte 2026-03-01 la columna solo
+    trae "Endémica" o vacío; la regla de cuasi-/semi-endémica queda por si un corte
+    futuro las incluye."""
     s = sin_acentos(v) if v is not None else ""
     if not s:
         return False
@@ -198,7 +205,11 @@ def transformar(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     binomio = df["especie"].str.split().str.len() >= 2
     perfil["filas_sin_especie"] = int((~binomio).sum())
     df = df[binomio].copy()
-    # Subespecies → especie (primeras dos palabras)
+    # Subespecies → especie (primeras dos palabras). Antes de recortar se marca qué
+    # registros estaban identificados a nivel especie (2 palabras): sirve para el
+    # endemismo, que el SNIB asigna al taxón especie.
+    df["_nivel_sp"] = df["especie"].str.split().str.len() == 2
+    perfil["filas_subespecie"] = int((~df["_nivel_sp"]).sum())
     df["especie"] = df["especie"].str.split().str[:2].str.join(" ")
 
     # Estados
@@ -215,18 +226,38 @@ def transformar(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     perfil["filas_sin_anio"] = int(anio.isna().sum())
     df["anio"] = anio.astype("Int16")
 
-    # Riesgo y endemismo: atributos de la ESPECIE → se consolidan por especie
-    # (valor más frecuente) para evitar inconsistencias entre ejemplares.
+    # Riesgo y endemismo son atributos de la ESPECIE, pero el SNIB los asigna por
+    # nombre válido, que a veces es una SUBESPECIE. Al agrupar subespecies en su
+    # especie, 46 especies quedan con varias categorías NOM-059 y 91 con valores
+    # de endemismo distintos. Reglas (ver bitácora de decisiones):
+    #   riesgo   -> la categoría MÁS GRAVE entre sus registros (principio precautorio:
+    #               si alguna población está protegida, la especie cuenta en riesgo)
+    #   riesgo_parcial -> True si no todos sus registros comparten esa categoría
+    #               (p. ej. solo una subespecie de isla está protegida)
+    #   endemica -> el valor de sus registros identificados a nivel ESPECIE (2 palabras):
+    #               el SNIB asigna el endemismo al taxón; una subespecie endémica no
+    #               hace endémica a toda la especie, y una subespecie con el campo
+    #               vacío no le quita el endemismo. Si la especie solo tiene registros
+    #               de subespecie, se usa el valor más frecuente.
+    #   iucn, nombre_comun -> valor más frecuente (la UICN evalúa a nivel especie)
     df["riesgo"] = df["nom059"].map(normaliza_riesgo) if "nom059" in df else "Sin categoría"
     df["endemica"] = df["endemismo"].map(normaliza_endemismo) if "endemismo" in df else False
     df["iucn"] = df["iucn"].map(normaliza_iucn) if "iucn" in df else "NE"
     df["nombre_comun"] = df["nombrecomun"].map(nombre_comun) if "nombrecomun" in df else ""
+    df["_sev"] = df["riesgo"].map(SEVERIDAD)
     moda = lambda s: s.mode().iat[0] if not s.mode().empty else s.iat[0]
     no_vacio = lambda s: moda(s[s != ""]) if (s != "").any() else ""
     por_sp = df.groupby("especie").agg(
-        riesgo=("riesgo", moda), endemica=("endemica", moda),
+        _sev=("_sev", "max"), _nsev=("_sev", "nunique"),
+        endemica=("endemica", moda),
         iucn=("iucn", moda), nombre_comun=("nombre_comun", no_vacio))
-    df = df.drop(columns=["riesgo", "endemica", "iucn", "nombre_comun"]).join(por_sp, on="especie")
+    end_sp = df[df["_nivel_sp"]].groupby("especie")["endemica"].agg(moda)
+    por_sp.loc[end_sp.index, "endemica"] = end_sp
+    por_sp["riesgo"] = por_sp["_sev"].map({v: k for k, v in SEVERIDAD.items()})
+    por_sp["riesgo_parcial"] = por_sp["_nsev"] > 1
+    perfil["especies_con_varias_categorias_nom059"] = int(por_sp["riesgo_parcial"].sum())
+    df = (df.drop(columns=["riesgo", "endemica", "iucn", "nombre_comun", "_sev", "_nivel_sp"])
+            .join(por_sp[["riesgo", "riesgo_parcial", "endemica", "iucn", "nombre_comun"]], on="especie"))
 
     proc = df["procedencia"].fillna("").map(sin_acentos) if "procedencia" in df else pd.Series("", index=df.index)
     df["tipo_registro"] = proc.map(TIPO_REGISTRO).fillna("Sin dato")
@@ -236,12 +267,13 @@ def transformar(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     df["institucion"] = df.get("institucion", pd.Series("s/d", index=df.index)).fillna("s/d")
 
     cols = ["orden", "familia", "genero", "especie", "nombre_comun", "estado", "anio",
-            "tipo_registro", "riesgo", "endemica", "iucn", "institucion"]
+            "tipo_registro", "riesgo", "riesgo_parcial", "endemica", "iucn", "institucion"]
     df = df[cols].reset_index(drop=True)
     for c in ["orden", "familia", "genero", "especie", "nombre_comun", "estado",
               "tipo_registro", "riesgo", "iucn", "institucion"]:
         df[c] = df[c].astype("category")
     df["endemica"] = df["endemica"].astype(bool)
+    df["riesgo_parcial"] = df["riesgo_parcial"].astype(bool)
 
     sp = df.drop_duplicates("especie")
     perfil.update({

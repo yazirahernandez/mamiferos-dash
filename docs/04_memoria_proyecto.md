@@ -33,7 +33,7 @@ qué salió bien, qué no y qué se haría distinto.
 | ETL previo a **parquet** con tipos `category` | Leer el SQLite en cada arranque; usar una base en servidor (PostgreSQL) | El SQLite pesa 2 GB y no cabe en un plan gratuito; el parquet pesa 2.9 MB y carga en < 1 s. Una base en servidor añade costo y complejidad sin beneficio a este volumen |
 | `SELECT` de 15 de 99 columnas | Cargar todo y luego recortar | Menos memoria y menos tiempo de ETL |
 | Diccionario `ALIAS` para mapear columnas | Nombres de columna fijos | Se escribió antes de conocer el esquema; además protege ante cambios de nombre en futuros cortes del SNIB |
-| Consolidar riesgo / endemismo / UICN por especie (moda) | Usar el valor de cada fila | Son atributos de la especie; evita que una especie cuente en dos categorías |
+| Riesgo = categoría más grave entre sus subespecies (+ marca `riesgo_parcial`); endemismo = valor del registro a nivel especie; UICN = moda | La moda para todo (versión anterior) | La moda escondía subespecies protegidas (p. ej. cacomixtles de isla) y marcaba endémicas especies que no lo son (p. ej. *Neotoma ferruginea*) |
 | Excluir fósiles, conservar registros sin estado o sin año | Eliminar toda fila incompleta | Los fósiles no son fauna actual. Eliminar filas sin estado borraría a los mamíferos marinos de toda la historia |
 | Tipo de registro como dimensión nueva | Ignorar `procedenciaejemplar` | Era el hallazgo más interesante del dato y el que mejor sostiene el llamado a la acción |
 
@@ -46,7 +46,7 @@ qué salió bien, qué no y qué se haría distinto.
 | **«¿De dónde eres?»** | — | Personaliza toda la historia; el texto del capítulo 2 habla de "tus" fantasmas locales |
 | **Mosaicos de grupos** con emoji y nombres comunes | Sunburst orden → familia | El público no sabe qué es *Chiroptera*; "🦇 Murciélagos" sí. Los mosaicos son botones grandes, cómodos en móvil. Se pierde el nivel familia a cambio de claridad |
 | **Cartograma hexagonal** | Mapa coroplético | Todos los estados pesan lo mismo visualmente (en el coroplético Chihuahua dominaba y Tlaxcala o CDMX casi no se veían). Más original y sin dependencias de mapas |
-| **Waffle** (1 cuadro = 1 especie) | Barras horizontales de riesgo | Ver 196 cuadros de colores impacta más que una barra; cada cuadro es tocable y abre la carta de esa especie |
+| **Waffle** (1 cuadro = 1 especie) | Barras horizontales de riesgo | Ver 236 cuadros de colores impacta más que una barra; cada cuadro es tocable y abre la carta de esa especie |
 | **Cielo de especies** (constelación) | Ranking de especies | Muestra las 684 especies a la vez con 5 variables (último año, registros, estados, riesgo, endemismo). La metáfora del cielo nocturno refuerza el concepto. Permite seleccionar una región con caja |
 | **Carteles SE BUSCA** | — | Traducen el hallazgo en "personajes" y en acción |
 | **Carta coleccionable** con rareza (Legendaria ≤ 10 registros, Épica ≤ 50, Rara ≤ 300, Común) | Ficha de especie | Lenguaje de juego que el público conoce; los "atributos" resumen la especie de un vistazo |

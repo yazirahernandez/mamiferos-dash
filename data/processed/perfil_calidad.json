@@ -3,23 +3,25 @@
   "filas_mexico": 619441,
   "filas_fosiles": 6431,
   "filas_sin_especie": 25104,
+  "filas_subespecie": 165001,
   "filas_sin_estado": 39286,
   "estados_no_reconocidos": [
     ""
   ],
   "filas_sin_anio": 46958,
+  "especies_con_varias_categorias_nom059": 46,
   "filas_final": 587906,
   "especies": 684,
   "generos": 232,
   "familias": 54,
   "ordenes": 13,
-  "especies_endemicas": 190,
+  "especies_endemicas": 201,
   "especies_por_riesgo": {
-    "Sin categoría": 488,
-    "Sujeta a protección especial": 85,
-    "Amenazada": 68,
-    "En peligro de extinción": 39,
-    "Probablemente extinta": 4
+    "Sin categoría": 448,
+    "Sujeta a protección especial": 97,
+    "Amenazada": 84,
+    "En peligro de extinción": 48,
+    "Probablemente extinta": 7
   },
   "rango_anios": [
     1800,

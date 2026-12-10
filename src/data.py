@@ -11,7 +11,8 @@ Esquema normalizado (ver docs/03_arquitectura_datos.md):
     estado                           -> entidad federativa (category, nulo = mar/sin dato)
     anio                             -> año del registro (Int16, nulo si se desconoce)
     tipo_registro                    -> colección / observación / fototrampeo / literatura
-    riesgo                           -> categoría NOM-059 normalizada (category)
+    riesgo                           -> categoría NOM-059 MÁS GRAVE de la especie (category)
+    riesgo_parcial                   -> bool, solo algunas poblaciones/subespecies tienen esa categoría
     endemica                         -> bool, especie endémica de México
     iucn                             -> código Lista Roja UICN (LC, VU, EN, ...)
     institucion                      -> institución que aporta el registro
@@ -101,6 +102,7 @@ def stats_especies(df: pd.DataFrame) -> pd.DataFrame:
                familia=("familia", "first"),
                nombre_comun=("nombre_comun", "first"),
                riesgo=("riesgo", "first"),
+               riesgo_parcial=("riesgo_parcial", "first"),
                endemica=("endemica", "first")).reset_index()
     for c in ["orden", "familia", "nombre_comun", "riesgo", "especie"]:
         st[c] = st[c].astype(str)
@@ -243,6 +245,7 @@ def ficha_especie(df_total: pd.DataFrame, especie: str) -> dict | None:
         "orden": str(d["orden"].iloc[0]),
         "nombre_comun": str(d["nombre_comun"].iloc[0]),
         "riesgo": str(d["riesgo"].iloc[0]),
+        "riesgo_parcial": bool(d["riesgo_parcial"].iloc[0]),
         "iucn": str(d["iucn"].iloc[0]),
         "endemica": bool(d["endemica"].iloc[0]),
         "registros": len(d),

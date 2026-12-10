@@ -29,7 +29,7 @@ contenido y no aportan columnas nuevas.
 | Estados con nombres oficiales largos | "VERACRUZ DE IGNACIO DE LA LLAVE", "COAHUILA DE ZARAGOZA" | Diccionario de normalización hacia los nombres del GeoJSON |
 | Registros en México sin estado | 39,286 (sobre todo marinos: ballenas, delfines) | Se conservan (cuentan en KPI, taxonomía, tiempo), no aparecen en el mapa |
 | Nombres comunes múltiples | "babisuri, cacomixtle, cacomixtle norteño, …" | Se elige el primero compuesto (más específico) |
-| Riesgo/endemismo son atributos de la especie | — | Se consolidan por especie con la moda |
+| Al agrupar subespecies, 46 especies quedan con varias categorías NOM-059 y 91 con endemismo distinto | p. ej. *Bassariscus astutus*: subespecies de isla Amenazadas | Riesgo = la categoría más grave + marca `riesgo_parcial`; endemismo = el valor del registro a nivel especie (ver bitácora de uso de IA) |
 
 ## 3.3 Pipeline ETL (`etl/build_dataset.py`)
 
@@ -82,7 +82,7 @@ ocupa ~11 MB en memoria; no justifica un esquema en estrella ni una base de dato
 ### Cifras de control (verificadas contra `perfil_calidad.json`)
 
 - 684 especies, 232 géneros, 54 familias, 13 órdenes.
-- 190 especies endémicas (28 %). 196 especies en la NOM-059 (29 %): 85 Pr, 68 A, 39 P, 4 E.
+- 201 especies endémicas (29 %). 236 especies en la NOM-059 (35 %): 97 Pr, 84 A, 48 P, 7 E; en 46 de ellas la categoría aplica solo a algunas poblaciones o subespecies (`riesgo_parcial`).
 - Especies por orden: Rodentia 280, Chiroptera 185, Carnivora 51, Soricomorpha 50, Cetacea 40…
 - Registros por tipo: colección 346,865 · observación directa 195,491 · literatura 36,556 ·
   fototrampeo 6,742.
