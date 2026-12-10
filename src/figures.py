@@ -1,6 +1,5 @@
 """
-Constructores de figuras. Cada función recibe datos YA agregados (de data.py)
-y el estado de filtros, y devuelve un go.Figure. Sin lógica de negocio aquí.
+ 
 """
 from __future__ import annotations
 
